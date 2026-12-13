@@ -165,7 +165,8 @@ function layout() {
     const paperBottom = bottleCy - bs * 0.5 - 16;
     L.paper = { x: padX, y: 96, w: W - padX * 2 - bowlSpace, h: Math.max(170, Math.min(paperBottom - 96, H * 0.52)) };
     L.bowl = { x: W - padX - r, y: 96 + r + 6, r: r };
-    L.marre = { x: L.paper.x + 78, y: L.paper.y + L.paper.h - 58, s: 0.42 };
+    // Kotten stands under the bowl, off the paper, so it never covers a painting
+    L.marre = { x: L.bowl.x, y: L.paper.y + L.paper.h - 6 - 96 * 0.55, s: 0.55 };
     return;
   }
 
@@ -179,7 +180,7 @@ function layout() {
   }
   L.clear = { x: W - padX - 108, y: H - 46, w: 108, h: 40 };
   L.empty = { x: W - padX - 232, y: H - 46, w: 108, h: 40 };
-  L.marre = { x: L.paper.x + 78, y: L.paper.y + L.paper.h - 58, s: 0.42 };
+  L.marre = { x: L.bowl.x, y: L.paper.y + L.paper.h - 6 - 96 * 0.62, s: 0.62 };
 }
 
 // --- rita
