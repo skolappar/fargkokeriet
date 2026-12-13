@@ -12,5 +12,10 @@ window.__ROST = {
  "Det blev ljusrosa!": "fargkokeriet-11",
  "Det blev havsgrönt!": "fargkokeriet-12",
  "Det blev brunt!": "fargkokeriet-13",
- "Det blev en ny färg!": "fargkokeriet-14"
+ "Det blev en ny färg!": "fargkokeriet-14",
+ "Det blev ljusgult!": "fargkokeriet-15",
+ "Det blev ljusblått!": "fargkokeriet-16",
+ "Det blev mörkrött!": "fargkokeriet-17",
+ "Det blev olivgrönt!": "fargkokeriet-18",
+ "Det blev mörkblått!": "fargkokeriet-19"
 };

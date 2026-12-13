@@ -3,6 +3,7 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no, viewport-fit=cover">
+<meta name="skolappar:version" content="2">
 <title>Färgkokeriet — blanda färger med Kotten</title>
 <meta name="description" content="Blanda röd, gul och blå till nya färger tillsammans med Kotten. Måla sedan på papperet med färgerna du gjort.">
 <meta property="og:type" content="website">
@@ -83,7 +84,8 @@ const BOTTLES = [
 const NAMES = {
   '#e2544a':'röd', '#f7c948':'gul', '#4f8ed6':'blå', '#ffffff':'vit', '#3b3b44':'svart',
   '#f2913d':'orange', '#8fbf5a':'grön', '#9b6bc9':'lila', '#f4a3b8':'rosa',
-  '#b9b0a6':'grå', '#e9a6c4':'ljusrosa', '#8fb5a8':'havsgrön', '#c99a5b':'brun'
+  '#b9b0a6':'grå', '#e9a6c4':'ljusrosa', '#8fb5a8':'havsgrön', '#c99a5b':'brun',
+  '#fdf0be':'ljusgul', '#bcd6f0':'ljusblå', '#8f3a34':'mörkröd', '#8f7a2a':'olivgrön', '#2f4f7a':'mörkblå'
 };
 
 // blandningstabell
@@ -93,7 +95,7 @@ function mixColors(a, b) {
     'gul+röd':'#f2913d', 'blå+röd':'#9b6bc9', 'blå+gul':'#8fbf5a',
     'röd+vit':'#f4a3b8', 'gul+vit':'#fdf0be', 'blå+vit':'#bcd6f0',
     'röd+svart':'#8f3a34', 'gul+svart':'#8f7a2a', 'blå+svart':'#2f4f7a',
-    'vit+svart':'#b9b0a6',
+    'svart+vit':'#b9b0a6',
   };
   if (t[key]) return t[key];
   if (key === 'röd+röd') return '#e2544a';
@@ -112,6 +114,8 @@ const SPEAK = {
   'grön':'Det blev grönt!', 'lila':'Det blev lila!', 'rosa':'Det blev rosa!',
   'grå':'Det blev grått!', 'ljusrosa':'Det blev ljusrosa!',
   'havsgrön':'Det blev havsgrönt!', 'brun':'Det blev brunt!',
+  'ljusgul':'Det blev ljusgult!', 'ljusblå':'Det blev ljusblått!', 'mörkröd':'Det blev mörkrött!',
+  'olivgrön':'Det blev olivgrönt!', 'mörkblå':'Det blev mörkblått!',
   'ny färg':'Det blev en ny färg!'
 };
 
@@ -178,8 +182,9 @@ function layout() {
   for (let i = 0; i < n; i++) {
     L.bottles.push({ i: i, x: padX + 26 + bw * (i + 0.5), y: y, w: bw * 0.78, h: bw * 0.92 });
   }
-  L.clear = { x: W - padX - 108, y: H - 46, w: 108, h: 40 };
-  L.empty = { x: W - padX - 232, y: H - 46, w: 108, h: 40 };
+  // the buttons stand above the voice credit and the Lgr22 badge in the corner, never under them
+  L.clear = { x: W - padX - 108, y: H - 86, w: 108, h: 40 };
+  L.empty = { x: W - padX - 232, y: H - 86, w: 108, h: 40 };
   L.marre = { x: L.bowl.x, y: L.paper.y + L.paper.h - 6 - 96 * 0.62, s: 0.62 };
 }
 
